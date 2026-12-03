@@ -1,5 +1,12 @@
-# Open-source projects described in schema.org structured data
+# Research and open-source projects described in schema.org structured data
 # (see _layouts/default.html). Keep in sync with README.md.
+
+- name: "Do LLM essay graders pay for words that say nothing?"
+  url: https://github.com/amantu-qbit/amantu-qbit/tree/main/experiments/llm-grader-length-bias
+  description: >-
+    Reproducible LLM-as-a-judge experiment with 11 graders and 15,840 grades: small graders
+    reward content-free padding, while strong graders penalise it more than missing content.
+  languages: [Python]
 
 - name: Palworld Server Manager
   url: https://github.com/amantu-qbit/palworld-server-manager
@@ -17,7 +24,7 @@
   languages: ["C#"]
   license: https://opensource.org/licenses/MIT
 
-- name: Discord All-in-One Bot
+- name: Discord Server Stats Bot
   url: https://github.com/amantu-qbit/discord-server-stats-bot
   description: >-
     Discord bot with live server statistics, moderation tools, music playback and a

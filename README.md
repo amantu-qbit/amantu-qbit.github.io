@@ -2,13 +2,14 @@
 
 I'm **Amantu Khan**, a **backend, DevOps and AI engineer**. I build AI-integrated backends, multi-tenant SaaS platforms and messaging infrastructure for WhatsApp, TikTok, Meta and SMS, and I self-host on Docker by default. I mostly work in **Python, FastAPI, Node.js, TypeScript, Next.js and SvelteKit**. I also make commercial **FiveM / Lua scripts** for QBCore, ESX and standalone GTA V roleplay servers, and open-source desktop tools in **Rust, Tauri and .NET**.
 
-**[GitHub](https://github.com/amantu-qbit)** · **[Email](mailto:amantu.khan2013@gmail.com)** · **[Open-source projects](#open-source-projects)** · **[Tech stack](#tech-stack)**
+**Open to freelance and contract work.** **[Email](mailto:amantu.khan2013@gmail.com)** · **[GitHub](https://github.com/amantu-qbit)** · **[amantukhan.com](https://amantukhan.com)** · **[Research](#research)** · **[Open-source projects](#open-source-projects)**
 
 > Trying to be better, always trying to help and improve.
 
 ## Contents
 
 - [What I do](#what-i-do)
+- [Research](#research)
 - [Selected work](#selected-work)
 - [Open-source projects](#open-source-projects)
 - [FiveM and Lua scripts](#fivem-and-lua-scripts)
@@ -20,7 +21,7 @@ I'm **Amantu Khan**, a **backend, DevOps and AI engineer**. I build AI-integrate
 
 ### AI systems and LLM engineering
 
-Production **LLM pipelines**, **retrieval-augmented generation (RAG)** and **conversational AI agents** on OpenAI, Anthropic Claude and Google Gemini, with streaming, caching and guardrails.
+Production **LLM pipelines**, **retrieval-augmented generation (RAG)** and **conversational AI agents** on OpenAI, Anthropic Claude and Google Gemini, with streaming, caching and guardrails. I also test how reliable **LLM-as-a-judge** graders are (see [Research](#research)).
 
 ### Multi-tenant SaaS backends
 
@@ -33,6 +34,18 @@ Commercial **multi-tenant APIs** with billing, webhooks and job queues, built on
 ### DevOps and self-hosting
 
 **Dockerized, self-hosted** deployments with CI/CD, observability and backups set up from day one, using Coolify, Traefik, GitHub Actions, Grafana, Loki, Prometheus and Sentry.
+
+## Research
+
+### [Do LLM essay graders pay for words that say nothing?](https://github.com/amantu-qbit/amantu-qbit/tree/main/experiments/llm-grader-length-bias)
+
+A reproducible **LLM-as-a-judge** experiment: 11 graders, 120 human-scored essays, 15,840 grades. Small graders **raise** the grade when an essay is padded with sentences that say nothing. Claude, GPT, Gemini, DeepSeek and others **lower** it by 0.7–1.4 points, which is 2–9× what they take off for deleting 40% of the essay's argument. Telling the grader to ignore length barely helps.
+
+This matters wherever an LLM grades students, scores model outputs or supplies a reward signal for training: a grader that reacts to length instead of content can be gamed.
+
+<img src="assets/llm-grader-length-bias.webp" alt="Two charts. Small graders give padded essays a higher grade. Strong graders give them a lower grade, and deduct more for padding than for cutting 40% of the essay." loading="lazy" decoding="async">
+
+**Stack:** Python, PyTorch, Hugging Face Transformers, OpenRouter · the code and every grade are published.
 
 ## Selected work
 
@@ -68,43 +81,39 @@ A modern, open-source **desktop control panel for Palworld dedicated servers**. 
 
 **Stack:** Tauri v2, React 18, TypeScript, Rust · MIT license · Windows.
 
+<img src="assets/palworld-server-manager-dashboard.webp" alt="Palworld Server Manager dashboard: server FPS, uptime, players online and frame time" loading="lazy" decoding="async">
+
 ### [LingoLens](https://github.com/amantu-qbit/LingoLens)
 
 A transparent, **on-device screen-translation overlay for Windows**. It finds Chinese text in any window, region or monitor with on-device OCR (PP-OCRv5 or Windows OCR) and draws the English translation right where the original sits. New text is translated in about 35–85 ms, and repeated lines come from translation memory in under 5 ms. It runs on NVIDIA, AMD and Intel GPUs or on the CPU alone, fully offline.
 
 **Stack:** .NET 10, C#, WPF, ONNX Runtime (DirectML) · MIT license.
 
-### [Discord All-in-One Bot](https://github.com/amantu-qbit/discord-server-stats-bot)
+### [Discord Server Stats Bot](https://github.com/amantu-qbit/discord-server-stats-bot)
 
 A **Discord bot** that combines live server statistics (CPU, RAM and disk, with charts), moderation tools, music playback and a web control panel.
 
 **Stack:** Node.js, discord.js 14, Express, Socket.IO, Chart.js.
 
-I've also shipped QBCore resource forks, NPWD (TypeScript) work, GTA V audio-occlusion tools and FiveM Loki logging setups.
-
 ## FiveM and Lua scripts
 
-A commercial **FiveM / FXServer Lua script** catalog sold on **Tebex**. Every script works on **QBCore, ESX and standalone** servers through a shared `fsh-lib` bridge, so one codebase runs on any server stack.
+A commercial **FiveM / FXServer Lua script** catalog sold on **Tebex**. Every script works on **QBCore, ESX and standalone** servers through a shared `fsh-lib` bridge, so one codebase runs on any server stack. The bridge auto-detects the framework and 9+ inventory systems, and covers inventory, UI, dispatch, phone, MDT, garage and keys, with a Svelte NUI.
 
-- **fsh-lib** — the core bridge for framework, inventory, UI, dispatch, phone, MDT, garage and keys. It auto-detects QBCore, ESX or standalone and supports 9+ inventory systems, with a Svelte NUI.
 - **FSH-Crafting** — skill-check crafting with XP and levelling, placeable benches, nonce-based anti-replay and oxmysql persistence.
 - **FSH-Weapontuner** — per-weapon damage, recoil and spread tuning with a React admin UI, presets and an audit log.
-- **FSH-Drug-Scale** — a placeable drug-breakdown scale with risk and reputation. Standalone, with zero dependencies.
-- **fsh-moneywash** — money-laundering machines with wear, part durability and placeable props.
-- **FSH-Plug** — phone-booth supplier encounters with trust and heat, plus an audio abstraction over four backends.
-- **FSH-Trapper** — street drug sales with an employee system and vehicle buyer spawns.
 - **FSH-Car-Stash** — hidden vehicle stashes with key-script integration and persistent per-vehicle oxmysql storage.
+- Plus roleplay economy systems with placeable props, wear and durability, and trust and reputation mechanics.
 
 ## Tech stack
 
 | Area | Technologies |
 | --- | --- |
-| Languages | Python, TypeScript, JavaScript, Go, Rust, C#, Lua |
-| Backend and data | FastAPI, Node.js, Pydantic, PostgreSQL, Redis, MongoDB, Prisma, Drizzle, BullMQ |
-| AI and LLMs | OpenAI, Anthropic Claude, Google Gemini, LangChain, RAG |
+| Languages | Python, TypeScript, JavaScript, Rust, C#, Lua |
+| Backend and data | FastAPI, Node.js, Pydantic, PostgreSQL, Redis, Prisma, Drizzle, BullMQ |
+| AI and LLMs | OpenAI, Anthropic Claude, Google Gemini, LangChain, RAG, LLM-as-a-judge evaluation, PyTorch, Hugging Face Transformers |
 | Messaging and payments | WhatsApp Cloud API, Meta Graph API, TikTok, Twilio, Stripe, Discord, Socket.IO, SMTP, webhooks |
 | DevOps and observability | Docker, Coolify, Traefik, Nginx, Linux, Bash, GitHub Actions, Cloudflare, Vercel, Grafana, Loki, Prometheus, Sentry |
-| Frontend | Next.js, React, Svelte 5, SvelteKit, Vue, Vite, Tailwind CSS, shadcn/ui, TanStack Query, Zustand |
+| Frontend | Next.js, React, Svelte 5, SvelteKit, Vite, Tailwind CSS, shadcn/ui, TanStack Query, Zustand |
 | Desktop | Tauri v2, .NET 10, WPF |
 | Game development | FiveM, QBCore, ESX, Lua 5.4, Tebex |
 
@@ -120,4 +129,4 @@ This is a typical **multi-tenant AI backend**. Tenants are isolated at every lay
 
 ## Contact
 
-Need a backend, an AI integration, messaging infrastructure or a FiveM script? Email me at **[amantu.khan2013@gmail.com](mailto:amantu.khan2013@gmail.com)** or find me on **[GitHub @amantu-qbit](https://github.com/amantu-qbit)**.
+Need a backend, an AI integration, messaging infrastructure or a FiveM script? I'm open to freelance and contract work. Email me at **[amantu.khan2013@gmail.com](mailto:amantu.khan2013@gmail.com)**, or find me on **[GitHub @amantu-qbit](https://github.com/amantu-qbit)** and at **[amantukhan.com](https://amantukhan.com)**.

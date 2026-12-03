@@ -36,6 +36,7 @@ author:
   # rel="me" links and schema.org "sameAs" so Google ties them to you.
   same_as:
     - https://github.com/amantu-qbit
+    - https://amantukhan.com
 
 # Topics you want to be found for (schema.org "knowsAbout").
 knows_about:
@@ -44,6 +45,7 @@ knows_about:
   - Artificial intelligence
   - Large language models
   - Retrieval-augmented generation
+  - LLM evaluation
   - Multi-tenant SaaS
   - Python
   - FastAPI
