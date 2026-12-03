@@ -97,7 +97,7 @@ A **Discord bot** that combines live server statistics (CPU, RAM and disk, with 
 
 ## FiveM and Lua scripts
 
-A commercial **FiveM / FXServer Lua script** catalog sold on **Tebex**. Every script works on **QBCore, ESX and standalone** servers through a shared `fsh-lib` bridge, so one codebase runs on any server stack. The bridge auto-detects the framework and 9+ inventory systems, and covers inventory, UI, dispatch, phone, MDT, garage and keys, with a Svelte NUI.
+A commercial **FiveM / FXServer Lua script** catalog sold on **Tebex** at **[fivemscripthub.com](https://fivemscripthub.com/)**. Every script works on **QBCore, ESX and standalone** servers through a shared `fsh-lib` bridge, so one codebase runs on any server stack. The bridge auto-detects the framework and 9+ inventory systems, and covers inventory, UI, dispatch, phone, MDT, garage and keys, with a Svelte NUI.
 
 - **FSH-Crafting** — skill-check crafting with XP and levelling, placeable benches, nonce-based anti-replay and oxmysql persistence.
 - **FSH-Weapontuner** — per-weapon damage, recoil and spread tuning with a React admin UI, presets and an audit log.
