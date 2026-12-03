@@ -176,6 +176,7 @@
     strong { font-weight: 650; }
     blockquote { margin-left: 0; padding: .25rem 1rem; border-left: 3px solid var(--accent); color: var(--muted); font-style: italic; }
     blockquote p { margin: 0; }
+    main img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px; }
     code { font: .9em/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: .1em .35em; }
     table { display: block; width: 100%; overflow-x: auto; border-collapse: collapse; font-size: .95rem; }
     th, td { text-align: left; vertical-align: top; padding: .55rem .8rem; border: 1px solid var(--border); }
@@ -193,6 +194,7 @@
     <nav class="wrap" aria-label="Main">
       <a class="brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
       <ul>
+        <li><a href="{{ '/#research' | relative_url }}">Research</a></li>
         <li><a href="{{ '/#selected-work' | relative_url }}">Work</a></li>
         <li><a href="{{ '/#open-source-projects' | relative_url }}">Open source</a></li>
         <li><a href="{{ '/#tech-stack' | relative_url }}">Stack</a></li>
